@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>النظام الذكي لدعم التنسيق الوظيفي - الكليات التقنية بمنطقة عسير</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="logo-mark">AI</div>
+        <div>
+          <h1>نظام التنسيق الوظيفي الذكي</h1>
+          <p>الكليات التقنية بمنطقة عسير</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-page="dashboard">لوحة المعلومات</button>
+        <button class="nav-item" data-page="graduates">الخريجون</button>
+        <button class="nav-item" data-page="companies">الشركات</button>
+        <button class="nav-item" data-page="jobs">فرص العمل</button>
+        <button class="nav-item" data-page="matching">المطابقة الذكية</button>
+        <button class="nav-item" data-page="reports">التقارير</button>
+        <button class="nav-item" data-page="settings">الإعدادات والاختبار</button>
+      </nav>
+      <div class="side-footer">
+        <p>نموذج أولي عملي قابل للتشغيل</p>
+        <small>Decision Support System • KPIs • Dashboard</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">لوحة المعلومات</h2>
+          <p id="pageSubtitle">نظرة شاملة على مؤشرات التوظيف والتنسيق الوظيفي.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost" id="toggleTheme">الوضع الليلي</button>
+          <button class="btn primary" id="printBtn">طباعة التقرير</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page active-page">
+        <div class="hero-card">
+          <div>
+            <span class="pill">Smart DSS Prototype</span>
+            <h3>نظام ذكي لدعم اتخاذ القرار في التنسيق الوظيفي</h3>
+            <p>يعتمد النظام على بيانات الخريجين، وفرص العمل، والشركات، ويحسب نسب المطابقة، ثم يعرض مؤشرات أداء تساعد الإدارة على اتخاذ قرارات دقيقة.</p>
+          </div>
+          <div class="hero-metric">
+            <strong id="heroMatch">0%</strong>
+            <span>متوسط جودة المطابقة</span>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="kpiCards"></div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>نسبة التوظيف حسب التخصص</h3>
+              <span>Employment by Major</span>
+            </div>
+            <div id="majorChart" class="bar-chart"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>أكثر المهارات المطلوبة</h3>
+              <span>Market Skills Demand</span>
+            </div>
+            <div id="skillsChart" class="bar-chart"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>توصيات دعم القرار</h3>
+            <span>Decision Recommendations</span>
+          </div>
+          <div id="decisionRecommendations" class="recommendations"></div>
+        </div>
+      </section>
+
+      <section id="graduates" class="page">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>إضافة خريج جديد</h3>
+            <span>Graduate Profile</span>
+          </div>
+          <form id="graduateForm" class="form-grid">
+            <input name="name" placeholder="اسم الخريج" required />
+            <select name="college" required>
+              <option value="الكلية التقنية بأبها">الكلية التقنية بأبها</option>
+              <option value="الكلية التقنية بخميس مشيط">الكلية التقنية بخميس مشيط</option>
+              <option value="الكلية التقنية بمحايل عسير">الكلية التقنية بمحايل عسير</option>
+              <option value="الكلية التقنية للبنات بأبها">الكلية التقنية للبنات بأبها</option>
+            </select>
+            <input name="major" placeholder="التخصص" required />
+            <input name="gpa" type="number" min="1" max="5" step="0.01" placeholder="المعدل من 5" required />
+            <input name="skills" placeholder="المهارات مفصولة بفواصل، مثال: Excel, SQL" required />
+            <input name="courses" placeholder="الدورات مفصولة بفواصل" />
+            <select name="status">
+              <option value="باحث عن عمل">باحث عن عمل</option>
+              <option value="موظف">موظف</option>
+              <option value="تدريب تعاوني">تدريب تعاوني</option>
+            </select>
+            <input name="location" placeholder="المدينة" value="أبها" />
+            <button class="btn primary" type="submit">حفظ الخريج</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>قائمة الخريجين</h3>
+            <input id="graduateSearch" class="search-input" placeholder="بحث باسم أو تخصص أو مهارة" />
+          </div>
+          <div class="table-wrap"><table id="graduatesTable"></table></div>
+        </div>
+      </section>
+
+      <section id="companies" class="page">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>إضافة شركة / جهة توظيف</h3>
+            <span>Partner Company</span>
+          </div>
+          <form id="companyForm" class="form-grid">
+            <input name="name" placeholder="اسم الشركة" required />
+            <input name="sector" placeholder="مجال العمل" required />
+            <input name="city" placeholder="المدينة" required />
+            <input name="contact" placeholder="بيانات التواصل" required />
+            <button class="btn primary" type="submit">حفظ الشركة</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>الشركات الشريكة</h3><span>Market Partners</span></div>
+          <div class="table-wrap"><table id="companiesTable"></table></div>
+        </div>
+      </section>
+
+      <section id="jobs" class="page">
+        <div class="panel">
+          <div class="panel-head"><h3>إضافة فرصة وظيفية</h3><span>Job Opportunity</span></div>
+          <form id="jobForm" class="form-grid">
+            <input name="title" placeholder="المسمى الوظيفي" required />
+            <select name="companyId" id="jobCompanySelect" required></select>
+            <input name="major" placeholder="التخصص المطلوب" required />
+            <input name="skills" placeholder="المهارات المطلوبة مفصولة بفواصل" required />
+            <input name="courses" placeholder="الدورات المطلوبة مفصولة بفواصل" />
+            <input name="experience" type="number" min="0" max="10" placeholder="سنوات الخبرة المطلوبة" value="0" />
+            <input name="city" placeholder="مدينة الوظيفة" required />
+            <select name="status">
+              <option value="متاحة">متاحة</option>
+              <option value="تحت المراجعة">تحت المراجعة</option>
+              <option value="مغلقة">مغلقة</option>
+            </select>
+            <button class="btn primary" type="submit">حفظ الوظيفة</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>فرص العمل المتاحة</h3><span>Available Jobs</span></div>
+          <div class="table-wrap"><table id="jobsTable"></table></div>
+        </div>
+      </section>
+
+      <section id="matching" class="page">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>خوارزمية المطابقة الذكية</h3>
+              <p>تحسب نسبة توافق الخريج مع الوظيفة بناءً على التخصص، المهارات، الدورات، الخبرة، والموقع.</p>
+            </div>
+            <button class="btn primary" id="runMatching">تشغيل المطابقة الآن</button>
+          </div>
+          <div class="weights-grid">
+            <div><strong>35%</strong><span>توافق التخصص</span></div>
+            <div><strong>35%</strong><span>توافق المهارات</span></div>
+            <div><strong>15%</strong><span>الدورات التدريبية</span></div>
+            <div><strong>10%</strong><span>الخبرة / التدريب</span></div>
+            <div><strong>5%</strong><span>الموقع</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>نتائج المطابقة</h3><input id="matchSearch" class="search-input" placeholder="بحث في النتائج" /></div>
+          <div class="table-wrap"><table id="matchesTable"></table></div>
+        </div>
+      </section>
+
+      <section id="reports" class="page">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>تقرير إداري مختصر</h3><span>Executive Summary</span></div>
+            <div id="executiveReport" class="report-box"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>تصدير البيانات</h3><span>Export</span></div>
+            <div class="export-actions">
+              <button class="btn secondary" data-export="graduates">تصدير الخريجين CSV</button>
+              <button class="btn secondary" data-export="jobs">تصدير الوظائف CSV</button>
+              <button class="btn secondary" data-export="matches">تصدير المطابقة CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>الأساس العملي للفصل الخامس</h3><span>Chapter 5 Ready Text</span></div>
+          <div class="chapter-text">
+            <p>تم تصميم النموذج الأولي للنظام الذكي لدعم اتخاذ القرار في التنسيق الوظيفي بالكليات التقنية بمنطقة عسير، بحيث يربط بين بيانات الخريجين وبيانات الشركات وفرص العمل المتاحة. ويعتمد النظام على خوارزمية مطابقة ذكية تقوم بحساب نسبة التوافق بين الخريج والوظيفة وفق مجموعة من المعايير تشمل التخصص، المهارات، الدورات التدريبية، الخبرة، والموقع الجغرافي.</p>
+            <p>كما يوفر النظام لوحة معلومات تفاعلية تعرض مؤشرات أداء رئيسية مثل نسبة توظيف الخريجين، عدد الوظائف المتاحة، أكثر التخصصات طلبًا، أكثر المهارات المطلوبة، ومتوسط جودة المطابقة. وتساعد هذه المؤشرات متخذي القرار على تحديد فجوات المهارات وتحسين مواءمة مخرجات التعليم مع احتياجات سوق العمل.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="page">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>إدارة البيانات التجريبية</h3><span>Prototype Data</span></div>
+            <div class="settings-actions">
+              <button class="btn primary" id="resetData">استعادة البيانات التجريبية</button>
+              <button class="btn danger" id="clearData">حذف البيانات المحلية</button>
+            </div>
+            <p class="note">يتم حفظ البيانات داخل المتصفح باستخدام LocalStorage. يمكن رفع النظام على GitHub Pages أو فتحه مباشرة من ملف index.html.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>اختبار النظام</h3><span>System Testing</span></div>
+            <div class="table-wrap"><table id="testingTable"></table></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>هيكل قاعدة البيانات المقترح</h3><span>Database Tables</span></div>
+          <div class="db-grid">
+            <span>Graduates</span><span>Companies</span><span>Jobs</span><span>Applications</span><span>Skills</span><span>Courses</span><span>Matching Results</span><span>Users</span><span>Reports</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
